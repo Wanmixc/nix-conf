@@ -15,12 +15,9 @@ let
     # so Herdr copy mode (prefix+[) can scroll it line by line. Fullscreen mode
     # draws on the alt screen, which Herdr cannot scroll.
     tuiMode = "regular";
-    # defaultProvider = "mimo";
-    # defaultModel = "deepseek/deepseek-v4.1-flash:free";
-    # defaultThinkingLevel = "medium";
-    defaultProvider = "openai-codex";
-    defaultModel = "gpt-5.6-luna";
-    defaultThinkingLevel = "xhigh";
+    defaultProvider = "mimo";
+    defaultModel = "qwen/qwen3.8-max:free";
+    defaultThinkingLevel = "medium";
     # These packages are installed declaratively below. Pin their Pi sources to
     # the same versions so Pi does not run an online update check at startup.
     # MCP is built into Pi since 1.0.0 (see ~/.pi/agent/mcp.json), so the former
@@ -46,27 +43,7 @@ let
           }
         ];
       };
-      deeperseeker = {
-        # Local DeeperSeeker OpenAI-compatible API.
-        baseUrl = "http://localhost:4000/v1";
-        api = "openai-completions";
-        # Keep this aligned with DEEPSEEKER_API_KEY in DeeperSeeker's .env.
-        apiKey = "dseeker";
-        models = [
-          {
-            id = "instant";
-            name = "instant";
-          }
-          {
-            id = "vision";
-            name = "vision";
-          }
-          {
-            id = "expert";
-            name = "expert";
-          }
-        ];
-      };
+
       tokenharbor = {
         baseUrl = "https://tokenharbor.ai/v1";
         api = "openai-completions";
