@@ -15,8 +15,8 @@ let
     # so Herdr copy mode (prefix+[) can scroll it line by line. Fullscreen mode
     # draws on the alt screen, which Herdr cannot scroll.
     tuiMode = "regular";
-    defaultProvider = "xkiro";
-    defaultModel = "qwen/qwen3.8-max:free";
+    defaultProvider = "9router";
+    defaultModel = "combo-qwen3.8-flash";
     defaultThinkingLevel = "medium";
     # These packages are installed declaratively below. Pin their Pi sources to
     # the same versions so Pi does not run an online update check at startup.
