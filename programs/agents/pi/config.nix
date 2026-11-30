@@ -55,6 +55,30 @@ let
           }
         ];
       };
+
+      "9router" = {
+        baseUrl = "https://9router.wanmixc.dev/v1";
+        api = "openai-completions";
+        apiKey = "$NINEROUTER_API_KEY";
+        models = [
+          {
+            id = "combo-deepseek";
+            name = "combo-deepseek";
+          }
+          {
+            id = "combo-gpt6-luna";
+            name = "combo-gpt6-luna";
+          }
+          {
+            id = "combo-qwen3.8-flash";
+            name = "combo-qwen3.8-flash";
+          }
+          {
+            id = "combo-haiku5.5";
+            name = "combo-haiku5.5";
+          }
+        ];
+      };
     };
   };
 

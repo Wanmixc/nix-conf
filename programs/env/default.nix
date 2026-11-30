@@ -3,6 +3,7 @@
   imports = [
     ./github.nix
     ./xkiro.nix
+    ./ninerouter.nix
     ./tokenharbor.nix
     ./paste.nix
   ];
@@ -26,6 +27,10 @@
 
     if test -f "$HOME/.config/runtime-env/tokenharbor.fish"
       source "$HOME/.config/runtime-env/tokenharbor.fish"
+    end
+
+    if test -f "$HOME/.config/runtime-env/ninerouter.fish"
+      source "$HOME/.config/runtime-env/ninerouter.fish"
     end
   '';
 }

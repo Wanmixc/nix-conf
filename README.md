@@ -94,6 +94,7 @@ If present, it may contain:
   "paste_api_url": "https://your paste api domain",
   "xkiro_api_key": "your xKiro API key",
   "tokenharbor_api_key": "your TokenHarbor API key",
+  "9router_api_key": "your 9router API key",
   "ntfy_url": "https://ntfy.example/your-private-topic"
 }
 ```
@@ -107,6 +108,8 @@ If present, it may contain:
 `xkiro_api_key` is required on machines using Pi's configured xKiro provider. It is written to `~/.config/runtime-env/xkiro.fish` as `XKIRO_API_KEY`, and new Fish shells source this file automatically.
 
 `tokenharbor_api_key` enables the `tokenharbor` Pi provider at `https://tokenharbor.ai/v1`, with `deepseek-v4.1-flash:free` available as a model. The key is written at activation time to the mode-`0600` file `~/.config/runtime-env/tokenharbor.fish` as `TOKENHARBOR_API_KEY`; new Fish shells source this file automatically. The key is not written to the Nix store or Pi's declarative model configuration.
+
+`9router_api_key` enables the `9router` Pi provider at `https://9router.wanmixc.dev/v1`, with `combo-deepseek`, `combo-gpt6-luna`, `combo-qwen3.8-flash`, and `combo-haiku5.5` available as models. The key is written at activation time to the mode-`0600` file `~/.config/runtime-env/ninerouter.fish` as `NINEROUTER_API_KEY`; new Fish shells source this file automatically. The key is not written to the Nix store or Pi's declarative model configuration.
 
 If the file is absent, the configuration still evaluates successfully. A Home Manager switch for a machine with Codex fails before the write boundary when `notion_token` is absent or empty.
 
