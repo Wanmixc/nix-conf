@@ -2,7 +2,7 @@
 {
   imports = [
     ./github.nix
-    ./mimo.nix
+    ./xkiro.nix
     ./tokenharbor.nix
     ./paste.nix
   ];
@@ -20,8 +20,8 @@
       source "$HOME/.config/runtime-env/gh.fish"
     end
 
-    if test -f "$HOME/.config/runtime-env/mimo.fish"
-      source "$HOME/.config/runtime-env/mimo.fish"
+    if test -f "$HOME/.config/runtime-env/xkiro.fish"
+      source "$HOME/.config/runtime-env/xkiro.fish"
     end
 
     if test -f "$HOME/.config/runtime-env/tokenharbor.fish"

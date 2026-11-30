@@ -15,7 +15,7 @@ let
     # so Herdr copy mode (prefix+[) can scroll it line by line. Fullscreen mode
     # draws on the alt screen, which Herdr cannot scroll.
     tuiMode = "regular";
-    defaultProvider = "mimo";
+    defaultProvider = "xkiro";
     defaultModel = "qwen/qwen3.8-max:free";
     defaultThinkingLevel = "medium";
     # These packages are installed declaratively below. Pin their Pi sources to
@@ -32,10 +32,10 @@ let
 
   models = {
     providers = {
-      mimo = {
+      xkiro = {
         baseUrl = "https://api.xkiro.com/v1";
         api = "openai-completions";
-        apiKey = "$MIMO_API_KEY";
+        apiKey = "$XKIRO_API_KEY";
         models = [
           {
             id = "qwen/qwen3.8-max:free";
