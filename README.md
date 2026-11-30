@@ -44,7 +44,6 @@ Neovim policy:
 │   └── vps.nix
 ├── profiles/
 │   ├── common.nix   # every host
-│   ├── agents.nix   # codex, claude-code
 │   └── desktop.nix  # desktop apps, xdg, mpd, rmpc, ollama
 ├── pkgs/
 │   ├── default.nix  # overlay
@@ -169,15 +168,14 @@ Current machine-specific imports:
 
 ```text
 common (all hosts):
-  base env git fish starship devtools pi nvim herdr herdr-plus
+  base env git fish starship devtools nvim herdr herdr-plus
   herdr-recent-navigator yazi fastfetch
 
-agents:  codex claude-code
 desktop: xdg desktop rmpc mpd ollama
 
-cachyos-nix: common agents desktop
-wsl:         common agents
-vps:         common
+cachyos-nix: common codex claude-code pi desktop
+wsl:         common codex claude-code pi
+vps:         common pi
 ```
 
 To add a tool everywhere, import it in `profiles/common.nix`. To enable it on one machine, import it in that host file under `hosts/` or in a profile that host uses.

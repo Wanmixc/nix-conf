@@ -23,7 +23,7 @@ let
     # MCP is built into Pi since 1.0.0 (see ~/.pi/agent/mcp.json), so the former
     # pi-mcp-adapter package is intentionally absent: it replaces built-in MCP.
     packages = [
-      "npm:pi-web-access@0.22.0"
+      "npm:pi-web-access@0.48.0"
       "npm:@gotgenes/pi-permission-system@25.0.0"
       "npm:pi-zentui@0.18.1"
       "npm:pi-modelbench@0.1.2"
