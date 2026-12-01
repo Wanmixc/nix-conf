@@ -117,7 +117,7 @@ The current runtime generator reads this file from `/home/wanmixc/configuration/
 
 ## Pi Coding Agent
 
-`pi-coding-agent` is imported by all three host targets through `programs/agents/pi/default.nix`. Its xKiro provider uses the generated `XKIRO_API_KEY` environment variable. The Pi extensions are installed declaratively from `programs/agents/pi/packages/` and their exact versions are pinned in `programs/agents/pi/config.nix`, so Pi does not perform an online package update check at startup. Update the package manifest, lockfile, and Pi version pins together when upgrading them.
+`pi-coding-agent` is imported by all three host targets through `programs/agents/pi/default.nix`. Its provider keys are read at request time from `secrets.json` through the `secretsKey` helper in `config.nix`, so a provider appears in `/model` even in shells or long-lived parents such as the Herdr server that were started before the last activation. The Pi extensions are installed from `programs/agents/pi/packages/`; `package.json` and `package-lock.json` pin their versions, and `config.nix` points Pi to the Home Manager-installed packages so it does not run an online package update check at startup. Update the package manifest and lockfile together when upgrading them.
 
 ### Long-task ntfy notifications
 

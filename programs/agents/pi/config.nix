@@ -17,25 +17,32 @@ let
     tuiMode = "regular";
     defaultProvider = "9router";
     defaultModel = "combo-qwen3.8-flash";
-    defaultThinkingLevel = "medium";
-    # These packages are installed declaratively below. Pin their Pi sources to
-    # the same versions so Pi does not run an online update check at startup.
+    defaultThinkingLevel = "xhigh";
+    # Home Manager installs these packages. Local sources prevent Pi from
+    # starting a competing npm install while activation is replacing them.
     # MCP is built into Pi since 1.0.0 (see ~/.pi/agent/mcp.json), so the former
     # pi-mcp-adapter package is intentionally absent: it replaces built-in MCP.
     packages = [
-      "npm:pi-web-access@0.48.0"
-      "npm:@gotgenes/pi-permission-system@25.0.0"
-      "npm:pi-zentui@0.18.1"
-      "npm:pi-modelbench@0.1.2"
+      "~/.pi/agent/npm/node_modules/pi-web-access"
+      "~/.pi/agent/npm/node_modules/@gotgenes/pi-permission-system"
+      "~/.pi/agent/npm/node_modules/pi-zentui"
+      "~/.pi/agent/npm/node_modules/pi-modelbench"
     ];
   };
+
+  # Pi resolves these keys at request time from the gitignored secrets file.
+  # Environment variables only reach shells started after `home-manager switch`,
+  # so long-lived parents such as the Herdr server kept providers added by a
+  # later activation hidden from /model.
+  secretsKey = name:
+    "!${pkgs.jq}/bin/jq -r --arg k ${name} '.[$k] // empty' ${secretsPath}";
 
   models = {
     providers = {
       xkiro = {
         baseUrl = "https://api.xkiro.com/v1";
         api = "openai-completions";
-        apiKey = "$XKIRO_API_KEY";
+        apiKey = secretsKey "xkiro_api_key";
         models = [
           {
             id = "qwen/qwen3.8-max:free";
@@ -47,7 +54,7 @@ let
       tokenharbor = {
         baseUrl = "https://tokenharbor.ai/v1";
         api = "openai-completions";
-        apiKey = "$TOKENHARBOR_API_KEY";
+        apiKey = secretsKey "tokenharbor_api_key";
         models = [
           {
             id = "deepseek-v4.1-flash:free";
@@ -59,7 +66,7 @@ let
       "9router" = {
         baseUrl = "https://9router.wanmixc.dev/v1";
         api = "openai-completions";
-        apiKey = "$NINEROUTER_API_KEY";
+        apiKey = secretsKey "9router_api_key";
         models = [
           {
             id = "combo-deepseek";
@@ -72,6 +79,7 @@ let
           {
             id = "combo-qwen3.8-flash";
             name = "combo-qwen3.8-flash";
+            contextWindow = 1000000;
           }
           {
             id = "combo-haiku5.5";
