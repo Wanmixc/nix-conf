@@ -42,6 +42,8 @@ let
   };
 
   notionMcpWrapper = import ../notion/notion-mcp-wrapper.nix { inherit pkgs secretsPath; };
+  zennotesHelpers = import ../zennotes/header-helper.nix { inherit pkgs; };
+  zennotesCredentials = ../zennotes/mcp_credentials.py;
 
   codexPluginsMarketplace = builtins.toFile "codex-marketplace.json" ''
     {
@@ -114,6 +116,16 @@ in
     ${pkgs.python3}/bin/python3 ${./reconcile_notion_config.py} \
       "$config_file" \
       "${notionMcpWrapper}/bin/notion-mcp-server"
+  '';
+
+  # Streamable HTTP registration: config.toml only gets the endpoint and the
+  # helper command, while the token stays in the runtime file.
+  home.activation.codexZennotes = lib.hm.dag.entryAfter [ "codexNotion" ] ''
+    zennotes_endpoint="$(${pkgs.python3}/bin/python3 ${zennotesCredentials} endpoint ${secretsPath})"
+    ${pkgs.python3}/bin/python3 ${./reconcile_zennotes_config.py} \
+      "$HOME/.codex/config.toml" \
+      "$zennotes_endpoint" \
+      "${zennotesHelpers.json}/bin/zennotes-mcp-headers-json"
   '';
 
   home.activation.playwrightMcp = lib.hm.dag.entryAfter [ "codexNotion" ] (lib.optionalString (hostName == "wsl") ''

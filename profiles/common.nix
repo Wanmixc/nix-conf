@@ -12,6 +12,7 @@
     ../programs/herdr
     ../programs/herdr/plus.nix
     ../programs/herdr/recent-navigator.nix
+    ../programs/agents/zennotes/activation.nix
     ../programs/shell/yazi.nix
     ../programs/shell/fastfetch
   ];

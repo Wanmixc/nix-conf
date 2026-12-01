@@ -94,6 +94,10 @@ let
 
   # Shared with Codex and Claude Code: same secrets key, token file, and wrapper.
   notionMcpWrapper = import ../notion/notion-mcp-wrapper.nix { inherit pkgs secretsPath; };
+  # Shared with Codex and Pi: header helpers and the JSON mcpServers merge.
+  zennotesHelpers = import ../zennotes/header-helper.nix { inherit pkgs; };
+  zennotesCredentials = ../zennotes/mcp_credentials.py;
+  zennotesJsonMcp = ../zennotes/reconcile_json_mcp.py;
   # Built-in MCP reads user-level servers from ~/.pi/agent/mcp.json, using the
   # same mcpServers shape as other MCP clients.
   mcpConfig = {
@@ -170,5 +174,21 @@ in
     "app.message.followUp" = "tab";
   };
   home.file."${piDir}/models.json".text = builtins.toJSON models;
-  home.file."${piDir}/mcp.json".text = builtins.toJSON mcpConfig;
+  # `force` relinks the store file on every switch, so the activation below can
+  # merge the runtime ZenNotes entry into the linked result.
+  home.file."${piDir}/mcp.json" = {
+    force = true;
+    text = builtins.toJSON mcpConfig;
+  };
+
+  # A Pi header value that starts with `!` is run as a shell command and its
+  # trimmed stdout becomes the header, so the token stays in the mode-600
+  # runtime file instead of this generated config.
+  home.activation.piZennotes = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    zennotes_endpoint="$(${pkgs.python3}/bin/python3 ${zennotesCredentials} endpoint ${secretsPath})"
+    zennotes_entry="$(${pkgs.jq}/bin/jq -cn --arg url "$zennotes_endpoint" \
+      --arg auth "!${zennotesHelpers.bearer}/bin/zennotes-mcp-bearer-header" \
+      '{type: "http", url: $url, headers: {Authorization: $auth}}')"
+    ${pkgs.python3}/bin/python3 ${zennotesJsonMcp} reconcile "$HOME/${piDir}/mcp.json" zennotes "$zennotes_entry"
+  '';
 }

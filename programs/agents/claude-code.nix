@@ -10,6 +10,9 @@ let
   });
 
   notionMcpWrapper = import ./notion/notion-mcp-wrapper.nix { inherit pkgs secretsPath; };
+  zennotesHelpers = import ./zennotes/header-helper.nix { inherit pkgs; };
+  zennotesCredentials = ./zennotes/mcp_credentials.py;
+  zennotesJsonMcp = ./zennotes/reconcile_json_mcp.py;
 in
 {
   home.packages = [ claudeCodePkg ];
@@ -52,6 +55,16 @@ in
       ${claudeCodePkg}/bin/claude mcp remove --scope user notion-api >/dev/null 2>&1 || true
       ${claudeCodePkg}/bin/claude mcp add --scope user notion-api -- "$command"
     fi
+  '';
+
+  # User-scope ZenNotes entry: `type`/`url` plus a helper command, so the token
+  # stays in the mode-600 runtime file that activation writes.
+  home.activation.claudeZennotes = lib.hm.dag.entryAfter [ "claudeNotion" ] ''
+    zennotes_endpoint="$(${pkgs.python3}/bin/python3 ${zennotesCredentials} endpoint ${secretsPath})"
+    zennotes_entry="$(${pkgs.jq}/bin/jq -cn --arg url "$zennotes_endpoint" \
+      --arg helper "${zennotesHelpers.json}/bin/zennotes-mcp-headers-json" \
+      '{type: "http", url: $url, headersHelper: $helper}')"
+    ${pkgs.python3}/bin/python3 ${zennotesJsonMcp} reconcile "$HOME/.claude.json" zennotes "$zennotes_entry"
   '';
 
 }
