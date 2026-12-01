@@ -31,6 +31,10 @@ in
     source = ./skills/herdr;
     recursive = true;
   };
+  home.file.".claude/skills/reverse-engineer-anything" = {
+    source = ./skills/reverse-engineer-anything;
+    recursive = true;
+  };
 
   home.activation.validateClaudeNotionToken = lib.hm.dag.entryBefore [ "writeBoundary" ] ''
     ${pkgs.python3}/bin/python3 ${./notion/notion_token.py} check ${secretsPath}

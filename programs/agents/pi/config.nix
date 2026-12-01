@@ -144,6 +144,10 @@ in
     recursive = true;
   };
   home.file.".pi/agent/skills/herdr/SKILL.md".source = ../skills/herdr/SKILL.md;
+  home.file.".pi/agent/skills/reverse-engineer-anything" = {
+    source = ../skills/reverse-engineer-anything;
+    recursive = true;
+  };
 
   home.file."${piDir}/settings.json".text = builtins.toJSON settings;
   home.file."${piDir}/zentui.json".text = builtins.toJSON {
