@@ -43,7 +43,7 @@
           };
         in
         {
-          inherit (pkgs) neossh notion-mcp-server pi-coding-agent vi-sql;
+          inherit (pkgs) neossh notion-mcp-server pi-coding-agent vi-sql zn;
         };
 
       homeConfigurations = {

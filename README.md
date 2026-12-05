@@ -50,7 +50,8 @@ Neovim policy:
 │   ├── neossh.nix
 │   ├── notion-mcp-server/
 │   ├── pi-coding-agent/
-│   └── vi-sql.nix
+│   ├── vi-sql.nix
+│   └── zn.nix
 ├── programs/
 │   ├── base.nix
 │   ├── devtools.nix
@@ -95,6 +96,9 @@ If present, it may contain:
   "xkiro_api_key": "your xKiro API key",
   "tokenharbor_api_key": "your TokenHarbor API key",
   "9router_api_key": "your 9router API key",
+  "zennote_server": "https://your ZenNotes server",
+  "zennote_mcp_token": "your ZenNotes MCP bearer token",
+  "zennote_auth_token": "your ZenNotes server auth token",
   "ntfy_url": "https://ntfy.example/your-private-topic"
 }
 ```
@@ -110,6 +114,10 @@ If present, it may contain:
 `tokenharbor_api_key` enables the `tokenharbor` Pi provider at `https://tokenharbor.ai/v1`, with `deepseek-v4.1-flash:free` available as a model. The key is written at activation time to the mode-`0600` file `~/.config/runtime-env/tokenharbor.fish` as `TOKENHARBOR_API_KEY`; new Fish shells source this file automatically. The key is not written to the Nix store or Pi's declarative model configuration.
 
 `9router_api_key` enables the `9router` Pi provider at `https://9router.wanmixc.dev/v1`, with `combo-deepseek`, `combo-gpt6-luna`, `combo-qwen3.8-flash`, and `combo-haiku5.5` available as models. The key is written at activation time to the mode-`0600` file `~/.config/runtime-env/ninerouter.fish` as `NINEROUTER_API_KEY`; new Fish shells source this file automatically. The key is not written to the Nix store or Pi's declarative model configuration.
+
+`zennote_server` and `zennote_mcp_token` register the ZenNotes MCP server with Codex, Claude Code, and Pi. `zennote_server` is required on every host that imports `programs/agents/zennotes/activation.nix`: Home Manager validates it before the write boundary, stages the token at activation time in the mode-`0600` file `~/.config/runtime-env/zennote-mcp-token`, and each client config stores only the endpoint plus a helper command that emits the header. Neither value is written to the Nix store or to a client config file.
+
+`zennote_auth_token` is optional and connects the `zn` ZenNotes CLI and TUI to the server in `zennote_server`. It must match `ZENNOTES_AUTH_TOKEN` on that server, so it is a different secret from the MCP bearer token. Activation merges a `[[server]]` entry into `~/.config/zennotes/workspaces.toml` and the token into `~/.config/zennotes/credentials.toml` with mode `0600`, keeping vaults, servers, and tokens you added by hand. When the key is absent the switch skips the connection and you can run `zn connect` yourself. The token is not written to the Nix store.
 
 If the file is absent, the configuration still evaluates successfully. A Home Manager switch for a machine with Codex fails before the write boundary when `notion_token` is absent or empty.
 

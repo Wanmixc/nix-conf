@@ -21,6 +21,7 @@
     vi-sql
     bun
     nodejs
+    zn
   ];
 
   programs.direnv.enable = true;
