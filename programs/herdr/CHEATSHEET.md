@@ -101,3 +101,20 @@ Navigator are installed declaratively by
 | `experimental.kitty_graphics` | `true` | Render Kitty graphics in compatible terminals |
 
 Edit keys in `programs/herdr/config.toml` → rebuild home-manager → `⟨p⟩ r` to reload.
+
+## Worktrees (`wm`)
+
+One Herdr workspace per task, with gitignored files borrowed on create. The tool
+lives in [`../wm/README.md`](../wm/README.md); per-repo behaviour lives in that
+repo's `wm.toml`. `wm` never edits a database or a port - it prints both as manual
+steps.
+
+| Command | Does |
+|---------|------|
+| `wm add feat/thing` | branch + worktree + linked workspace + borrow + hooks + agent pane |
+| `wm ls` | worktrees, ahead/behind, dirty count, database, workspace id |
+| `wm merge` | merge into base in the main checkout, then clean everything up |
+| `wm remove --force` | clean up without merging |
+| `wm sql feat/thing` | print the `CREATE DATABASE` / `DROP DATABASE` text |
+| `wm focus feat/thing` | focus its workspace |
+| `wm sync` / `wm setup` / `wm doctor` | re-borrow, re-run hooks, self-check |
