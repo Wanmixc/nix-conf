@@ -147,10 +147,10 @@ PY
     """
   '';
 
-  # Quick Action: restart the my_budget frontend/backend server panes. It
-  # targets the labels created by the my_budget project layout below.
+  # Quick Action: restart the my-budget frontend/backend server panes. It
+  # targets the labels created by the my-budget project layout below.
   xdg.configFile."herdr/plugins/config/${pluginId}/quick-actions/restart-my-budget-stack.toml".text = ''
-    name = "Restart my_budget stack"
+    name = "Restart my-budget stack"
     description = "Restart pnpm dev and dotnet run panes"
     type = "command"
     command = """
@@ -161,8 +161,8 @@ import sys
 import time
 
 COMMANDS = {
-    "pnpm dev": "cd ~/Extra/Development/my_budget/frontend; direnv exec . pnpm dev",
-    "dotnet": "cd ~/Extra/Development/my_budget/backend; direnv exec . dotnet ef database update; dotnet build; dotnet run --urls http://localhost:5002",
+    "pnpm dev": "cd ~/Extra/Development/my-budget/frontend; direnv exec . pnpm dev",
+    "dotnet": "cd ~/Extra/Development/my-budget/backend; direnv exec . dotnet ef database update; dotnet build; dotnet run --urls http://localhost:5002",
 }
 
 pane_list = subprocess.check_output(["herdr", "pane", "list"], text=True)
@@ -172,7 +172,7 @@ by_label = {pane.get("label"): pane["pane_id"] for pane in panes if pane.get("la
 missing = [label for label in COMMANDS if label not in by_label]
 if missing:
     print("Missing Herdr pane label(s): " + ", ".join(missing), file=sys.stderr)
-    print("Open the my_budget Herdr Plus project first.", file=sys.stderr)
+    print("Open the my-budget Herdr Plus project first.", file=sys.stderr)
     sys.exit(1)
 
 for label, command in COMMANDS.items():
@@ -183,7 +183,7 @@ for label, command in COMMANDS.items():
     subprocess.run(["herdr", "pane", "send-text", pane_id, command], check=True)
     subprocess.run(["herdr", "pane", "send-keys", pane_id, "enter"], check=True)
 
-print("Restarted my_budget pnpm dev and dotnet panes.")
+print("Restarted my-budget pnpm dev and dotnet panes.")
 PY
     """
   '';
@@ -205,14 +205,14 @@ PY
     name = "shell"
   '';
 
-  # Project: my_budget — .NET backend + pnpm frontend monorepo (direnv/flake
+  # Project: my-budget — .NET backend + pnpm frontend monorepo (direnv/flake
   # dev shell). Server tabs use `direnv exec .` so pnpm/dotnet are on PATH even
   # though the tab command runs before the interactive direnv hook fires.
-  xdg.configFile."herdr/plugins/config/${pluginId}/projects/my_budget.toml".text = ''
-    name = "my_budget"
+  xdg.configFile."herdr/plugins/config/${pluginId}/projects/my-budget.toml".text = ''
+    name = "my-budget"
     description = "my budget project"
     group = "Dev"
-    working_dir = "~/Extra/Development/my_budget"
+    working_dir = "~/Extra/Development/my-budget"
 
     [[tabs]]
     name = "editor FE"
