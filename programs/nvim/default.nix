@@ -118,6 +118,8 @@ in
     vimAlias = true;
 
     extraPackages = with pkgs; [
+      nixd
+      vscode-langservers-extracted
       rust-analyzer
       typescript-language-server
       typescript
