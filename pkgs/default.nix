@@ -4,4 +4,5 @@ final: prev: {
   pi-coding-agent = final.callPackage ./pi-coding-agent { };
   vi-sql = final.callPackage ./vi-sql.nix { };
   zn = final.callPackage ./zn.nix { };
+  wm = final.callPackage ./wm.nix { };
 }

@@ -41,6 +41,10 @@ in
     source = ./skills/herdr;
     recursive = true;
   };
+  home.file.".claude/skills/herdr-worktree" = {
+    source = ./skills/herdr-worktree;
+    recursive = true;
+  };
   home.file.".claude/skills/reverse-engineer-anything" = {
     source = ./skills/reverse-engineer-anything;
     recursive = true;

@@ -12,6 +12,7 @@
     ../programs/herdr
     ../programs/herdr/plus.nix
     ../programs/herdr/recent-navigator.nix
+    ../programs/wm
     ../programs/agents/zennotes/activation.nix
     ../programs/agents/zennotes/zn.nix
     ../programs/shell/yazi.nix

@@ -156,6 +156,8 @@ in
     recursive = true;
   };
   home.file.".pi/agent/skills/herdr/SKILL.md".source = ../skills/herdr/SKILL.md;
+  home.file.".pi/agent/skills/herdr-worktree/SKILL.md".source =
+    ../skills/herdr-worktree/SKILL.md;
   home.file.".pi/agent/skills/reverse-engineer-anything" = {
     source = ../skills/reverse-engineer-anything;
     recursive = true;
