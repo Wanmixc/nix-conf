@@ -1,6 +1,6 @@
-{ lib, buildGoModule, go_1_25, fetchFromGitHub, makeWrapper, openssh }:
+{ lib, buildGoModule, go_1_26, fetchFromGitHub, makeWrapper, openssh }:
 
-(buildGoModule.override { go = go_1_25; }) rec {
+(buildGoModule.override { go = go_1_26; }) rec {
   pname = "neossh";
   version = "2.2.0";
 

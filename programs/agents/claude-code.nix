@@ -1,12 +1,19 @@
 { pkgs, lib, secretsPath, ... }:
 let
-  claudeCodePkg = pkgs.claude-code.overrideAttrs (_oldAttrs: {
+  claudeCodePkg = pkgs.claude-code.overrideAttrs (oldAttrs: {
     version = "2.1.286";
 
     src = pkgs.fetchurl {
       url = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.286/linux-x64/claude";
       sha256 = "sha256-/lA/ZcYonVnCPlshrkTwNYP5l90zosv8datPlvuPxz8=";
     };
+
+    # This pinned artifact is already uncompressed; keep the upstream wrapper
+    # and checks while replacing its zstd extraction with a direct install.
+    installPhase = lib.replaceStrings
+      [ "unzstd -q $src -o $out/bin/claude" ]
+      [ "install -m755 $src $out/bin/claude" ]
+      oldAttrs.installPhase;
   });
 
   notionMcpWrapper = import ./notion/notion-mcp-wrapper.nix { inherit pkgs secretsPath; };
