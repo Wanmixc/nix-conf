@@ -136,6 +136,6 @@ in
       --env "DISPLAY=:0" \
       --env "WAYLAND_DISPLAY=wayland-0" \
       --env "XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir" \
-      -- ${pkgs.nodejs}/bin/npx -y @playwright/mcp@latest --browser msedge
+      -- ${pkgs.nodejs}/bin/npx -y @playwright/mcp@latest --browser msedge --isolated
   '');
 }
