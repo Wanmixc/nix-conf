@@ -6,6 +6,7 @@ local function source(name)
   dofile(config_dir .. "/" .. name .. ".lua")
 end
 
+source("treesitter")
 source("config")
 source("keymap")
 source("color")
@@ -28,4 +29,3 @@ source("session")
 source("dap")
 source("harpoon")
 source("local")
-source("treesitter")

@@ -8,32 +8,22 @@ require("ts_context_commentstring").setup({
 vim.filetype.add({ extension = { wgsl = "wgsl" } })
 vim.filetype.add({ extension = { astro = "astro" } })
 
-require("nvim-treesitter.configs").setup({
-  autotag = {
-    enable = true,
-  },
-  indent = {
-    enable = true,
-  },
-  highlight = {
-    enable = true,
-  },
-  incremental_selection = {
-    enable = true,
-  },
-  textobjects = {
-    enable = true,
-  },
-  context_commentstring = {
-    enable = false,
-    enable_autocmd = false,
-  },
-  playground = {
-    enable = true,
-    disable = {},
-    updatetime = 25,
-    persist_queries = false,
-  },
+require("nvim-ts-autotag").setup()
+
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(event)
+    local lang = vim.treesitter.language.get_lang(event.match)
+    if not lang or not vim.treesitter.language.add(lang) then
+      return
+    end
+
+    if vim.treesitter.query.get(lang, "highlights") then
+      vim.treesitter.start(event.buf, lang)
+    end
+    if vim.treesitter.query.get(lang, "indents") then
+      vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
 })
 
 local rainbow_delimiters = require("rainbow-delimiters")

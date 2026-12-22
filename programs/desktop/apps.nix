@@ -2,6 +2,7 @@
 {
   home.packages = with pkgs; [
     microsoft-edge
+    nerd-fonts.jetbrains-mono
     # Match the host's fontconfig 2.18 rules; stable mpv uses 2.17.
     pkgsUnstable.mpv
     sxiv

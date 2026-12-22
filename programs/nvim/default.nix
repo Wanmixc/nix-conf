@@ -11,7 +11,7 @@ let
     luasnip
     friendly-snippets
     lspkind-nvim
-    null-ls-nvim
+    none-ls-nvim
     markdown-preview-nvim
     nvim-jdtls
     dressing-nvim
@@ -56,13 +56,11 @@ let
     nvim-dap-go
     popup-nvim
     plenary-nvim
-    registers-nvim
     vim-suda
     nui-nvim
     harpoon
     vim-sneak
     nvim-config-local
-    playground
     nvim-treesitter
     nvim-treesitter-parsers
     ;
@@ -116,8 +114,12 @@ in
     enable = true;
     viAlias = true;
     vimAlias = true;
+    withRuby = true;
+    withPython3 = true;
 
     extraPackages = with pkgs; [
+      nixd
+      vscode-langservers-extracted
       rust-analyzer
       typescript-language-server
       typescript
@@ -137,7 +139,7 @@ in
     # Load the visible ~/.config/nvim/init.lua so the repo folder is the
     # visible config folder remains the source of truth while plugins still
     # come from Nix.
-    extraLuaConfig = ''
+    initLua = ''
       dofile(vim.fn.stdpath("config") .. "/entry.lua")
     '';
 
@@ -153,7 +155,7 @@ in
       luasnip
       friendly-snippets
       lspkind-nvim
-      null-ls-nvim
+      none-ls-nvim
       markdown-preview-nvim
       nvim-jdtls
       dressing-nvim
@@ -198,13 +200,11 @@ in
       nvim-dap-go
       popup-nvim
       plenary-nvim
-      registers-nvim
       vim-suda
       nui-nvim
       harpoon
       vim-sneak
       nvim-config-local
-      playground
       (
         nvim-treesitter.withPlugins (
           _: nvim-treesitter.allGrammars ++ [
