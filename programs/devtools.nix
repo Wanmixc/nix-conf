@@ -22,6 +22,7 @@
     bun
     nodejs
     zn
+    doxx
     tdf
   ];
 
