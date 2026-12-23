@@ -2,11 +2,11 @@
 let
   codexPkg = pkgs.stdenvNoCC.mkDerivation {
     pname = "codex";
-    version = "0.162.1";
+    version = "0.179.0";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/openai/codex/releases/download/rust-v0.162.1/codex-package-x86_64-unknown-linux-musl.tar.gz";
-      sha256 = "sha256-pnb1ciquDYbL43ZDMvCOqx/didwKMAs61P+/SGEfo+M=";
+      url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz";
+      sha256 = "sha256-QVvdEVKZm21Uw2mG+48Lb88O1t/R/eq28xNyc88es88=";
     };
 
     nativeBuildInputs = [
@@ -136,6 +136,6 @@ in
       --env "DISPLAY=:0" \
       --env "WAYLAND_DISPLAY=wayland-0" \
       --env "XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir" \
-      -- ${pkgs.nodejs}/bin/npx -y @playwright/mcp@latest --browser msedge
+      -- ${pkgs.nodejs}/bin/npx -y @playwright/mcp@latest --browser msedge --isolated
   '');
 }

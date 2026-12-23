@@ -117,7 +117,10 @@ let
       };
       playwright = {
         command = "${pkgs.nodejs}/bin/npx";
-        args = [ "-y" "@playwright/mcp@latest" "--browser" "msedge" ];
+        # --isolated: keep each server's browser profile in memory. Without it the
+        # profile directory is derived from the client cwd, so agents started in the
+        # same repository fight over one locked Edge profile.
+        args = [ "-y" "@playwright/mcp@latest" "--browser" "msedge" "--isolated" ];
         env = {
           PLAYWRIGHT_MCP_EXECUTABLE_PATH = "${pkgs.microsoft-edge}/bin/microsoft-edge";
           PLAYWRIGHT_MCP_HEADLESS = "false";
