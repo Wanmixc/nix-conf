@@ -31,7 +31,8 @@
     # which Pi reports at startup as a package that could bypass the extension
     # loader. Move it to peerDependencies to match Pi's expectation.
     ${pkgs.python3}/bin/python3 ${./packages/fix-host-deps.py} "$target/node_modules"
-    # Tell Herdr while a pi-permission-system dialog is awaiting input.
+    # Tell Herdr while a pi-permission-system dialog is awaiting input, and let
+    # the bash wrapper floors auto-approve while yoloMode is on.
     ${pkgs.python3}/bin/python3 ${./packages/fix-permission-herdr.py} "$target/node_modules"
     # ModelBench 0.1.2 only recognizes spec-style Node test summaries; include
     # the default TAP summary used by the coding-agent fixtures.
