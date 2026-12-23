@@ -16,6 +16,16 @@
   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
   nativeBuildInputs = [ makeWrapper ];
 
+  # Herdr can resize the pane while SSH runs. Keep tcell's screen dimensions
+  # in sync with its resumed buffer or redraw can loop on a zero-width cell.
+  postConfigure = ''
+    substituteInPlace vendor/github.com/gdamore/tcell/v2/tscreen.go \
+      --replace-fail 'if ws, err := t.tty.WindowSize(); err == nil && ws.Width != 0 && ws.Height != 0 {
+		t.cells.Resize(ws.Width, ws.Height)
+	}' 't.cells.Resize(t.w, t.h)
+	t.resize()'
+  '';
+
   # Upstream command tests initialize a file logger before running.
   preCheck = ''
     export XDG_STATE_HOME="$TMPDIR/neossh-state"
