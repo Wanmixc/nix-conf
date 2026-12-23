@@ -28,6 +28,7 @@
     '';
 
     shellAliases = {
+      tdf = "tdf -m 1 -f";
       pamcan = "pacman";
       gc = "git clone";
       l = "eza --icons --group-directories-first";

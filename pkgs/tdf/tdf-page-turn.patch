@@ -1,0 +1,10 @@
+--- a/src/tui.rs
++++ b/src/tui.rs
+@@ -502 +502,6 @@
+-			_ => Some(InputAction::JumpingToPage(self.page))
++			_ => {
++				if let Some(zoom) = &mut self.zoom {
++					zoom.cell_pan_from_top = if self.page > old { 0 } else { u16::MAX };
++				}
++				Some(InputAction::JumpingToPage(self.page))
++			}

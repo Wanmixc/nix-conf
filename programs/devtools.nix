@@ -22,6 +22,7 @@
     bun
     nodejs
     zn
+    tdf
   ];
 
   programs.direnv.enable = true;
