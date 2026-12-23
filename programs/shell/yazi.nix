@@ -164,6 +164,12 @@
       };
 
       opener = {
+        doxx = [
+          { run = ''doxx %s1''; block = true; desc = "Open with doxx"; }
+        ];
+        tdf = [
+          { run = ''tdf -m 1 -f %s1''; block = true; desc = "Open with tdf"; }
+        ];
         edit = [
           {
             run = ''nvim "$@"'';
@@ -176,6 +182,8 @@
 
       open = {
         rules = [
+          { url = "*.docx"; use = "doxx"; }
+          { url = "*.pdf"; use = "tdf"; }
           { mime = "text/*"; use = "edit"; }
           { mime = "application/json"; use = "edit"; }
           { mime = "application/x-yaml"; use = "edit"; }
