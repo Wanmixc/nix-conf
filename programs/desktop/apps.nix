@@ -1,10 +1,8 @@
-{ pkgs, pkgsUnstable, lib, ... }:
+{ pkgs, lib, ... }:
 {
   home.packages = with pkgs; [
     microsoft-edge
     nerd-fonts.jetbrains-mono
-    # Match the host's fontconfig 2.18 rules; stable mpv uses 2.17.
-    pkgsUnstable.mpv
     sxiv
   ];
 
@@ -13,12 +11,6 @@
     exec = "zen-browser --private-window";
     icon = "zen-browser";
   };
-
-  xdg.configFile."mpv/mpv.conf".text = ''
-    keep-open=yes
-    vo=wlshm
-    ytdl-format=bestvideo[height<=720]+bestaudio/best[height<=720]
-  '';
 
   home.activation.codexChromeDevtoolsMcp = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     CODEx_CONFIG="$HOME/.codex/config.toml"

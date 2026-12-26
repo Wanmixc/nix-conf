@@ -46,6 +46,8 @@
           inherit (pkgs) neossh notion-mcp-server pi-coding-agent vi-sql wm zn;
         };
 
+      checks.${system} = builtins.mapAttrs (_: home: home.activationPackage) inputs.self.homeConfigurations;
+
       homeConfigurations = {
         "wanmixc-cachyos-nix" = mkHome "cachyos-nix" ./hosts/cachyos-nix.nix;
         "wanmixc-wsl" = mkHome "wsl" ./hosts/wsl.nix;

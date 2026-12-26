@@ -23,64 +23,32 @@ AI tool policy:
 - `cachyos-nix` -> `codex`, `claude-code`, `ollama`, `pi-coding-agent`
 - `wsl` -> `codex`, `claude-code`, `pi-coding-agent`
 - `vps` -> `pi-coding-agent`
-- Claude Code is split into `programs/agents/claude-code.nix` so it can be imported only on selected machines.
+- Claude Code is split into `programs/agents/claude-code/default.nix` so it can be imported only on selected machines.
 
 Neovim policy:
 
 - one shared Neovim config
-- source of truth is the `programs/nvim/` folder in this repo
+- source of truth is the `programs/development/nvim/` folder in this repo
 
 ## Repository Structure
 
-```text
-.
-├── .gitignore
-├── flake.nix
-├── flake.lock
-├── home.nix
-├── hosts/
-│   ├── cachyos-nix.nix
-│   ├── wsl.nix
-│   └── vps.nix
-├── profiles/
-│   ├── common.nix   # every host
-│   └── desktop.nix  # desktop apps, xdg, mpd, rmpc, ollama
-├── pkgs/
-│   ├── default.nix  # overlay
-│   ├── neossh.nix
-│   ├── notion-mcp-server/
-│   ├── pi-coding-agent/
-│   ├── vi-sql.nix
-│   └── zn.nix
-├── programs/
-│   ├── base.nix
-│   ├── devtools.nix
-│   ├── vi-sql/      # seeded config.yaml and keybinding overrides
-│   ├── git.nix
-│   ├── env/         # runtime env from secrets.json
-│   ├── nvim/
-│   ├── shell/       # fish, yazi, starship/, fastfetch/
-│   ├── herdr/       # default.nix, plus.nix, recent-navigator.nix
-│   ├── agents/
-│   │   ├── AGENTS.md
-│   │   ├── skills/
-│   │   ├── claude-code.nix
-│   │   ├── hermes.nix
-│   │   ├── ollama.nix
-│   │   ├── notion/  # shared Notion MCP wrapper and token helper
-│   │   ├── codex/
-│   │   │   ├── plugins/
-│   │   │   └── skills/
-│   │   └── pi/
-│   │       ├── activation.nix
-│   │       ├── config.nix
-│   │       ├── extensions.nix
-│   │       ├── package.nix
-│   │       └── packages/
-│   ├── media/       # mpd, rmpc/
-│   └── desktop/     # apps.nix, xdg.nix
-└── secrets.json  # local only, ignored by git
-```
+- `hosts/` selects profiles and machine-specific settings.
+- `profiles/` groups imports by capability. See the host matrix below.
+- `pkgs/default.nix` registers custom packages and overrides, including the
+  page-turn patch in `pkgs/tdf/`.
+- `programs/development/` contains the development toolchain, Git, GitUI,
+  Neovim and vi-sql. The `programs/nvim/CHEATSHEET.md` link keeps older Herdr shortcuts working.
+- `programs/shell/` contains shell tools, Starship and Fastfetch. Fish aliases
+  and functions live in `fish/`. Yazi's keymap, theme, openers and MPD helper
+  live in `yazi/`.
+- `programs/documents/` installs doxx and tdf. `programs/system/` holds shared
+  system and network utilities.
+- `programs/desktop/` contains XDG settings and graphical applications.
+  `programs/media/` contains mpv, MPD and rmpc.
+- `programs/agents/` contains agent modules and shared instructions, skills,
+  Notion and ZenNotes helpers.
+- `programs/env/` generates runtime environment files. `programs/herdr/`
+  and `programs/wm/` configure the workspace tools.
 
 ## Secrets
 
@@ -175,19 +143,18 @@ After changing `secrets.json`, run `home-manager switch` for the target machine 
 
 ## Host Module Matrix
 
-Current machine-specific imports:
+| Host | Profiles | Host-specific additions |
+| --- | --- | --- |
+| cachyos-nix | common, development, agents, desktop, media | |
+| wsl | common, development, agents | Noto Color Emoji |
+| vps | common, development | Pi only |
 
-```text
-common (all hosts):
-  base env git fish starship devtools nvim herdr herdr-plus
-  herdr-recent-navigator yazi fastfetch
+The agents profile includes Codex, Claude Code and Pi. All hosts keep the
+shared Yazi configuration. Its graphical and music openers require the
+desktop and media profiles or equivalent tools installed separately.
 
-desktop: xdg desktop rmpc mpd ollama
-
-cachyos-nix: common codex claude-code pi desktop
-wsl:         common codex claude-code pi
-vps:         common pi
-```
+To build the Home Manager generations for all three hosts without activating them,
+run `nix flake check --impure` in the repository root.
 
 To add a tool everywhere, import it in `profiles/common.nix`. To enable it on one machine, import it in that host file under `hosts/` or in a profile that host uses.
 
@@ -233,7 +200,7 @@ home-manager switch --impure --flake .#wanmixc-vps
 ## Notes
 
 - Desktop-only integrations such as Edge and Codex Chrome DevTools MCP are enabled through [programs/desktop/apps.nix](programs/desktop/apps.nix) and currently imported by `cachyos-nix`.
-- Claude Code is packaged in [programs/agents/claude-code.nix](programs/agents/claude-code.nix) by overriding `pkgs.claude-code` to the pinned upstream binary version.
+- Claude Code is packaged in [programs/agents/claude-code/package.nix](programs/agents/claude-code/package.nix) by overriding `pkgs.claude-code` to the pinned upstream binary version.
 - Herdr itself is configured in [programs/herdr/default.nix](programs/herdr/default.nix), with raw TOML config in [programs/herdr/config.toml](programs/herdr/config.toml). Herdr and Herdr Plus are imported by all three host profiles.
 - Herdr Plus is installed and registered by [programs/herdr/plus.nix](programs/herdr/plus.nix).
 - Hermes Agent is available through [programs/agents/hermes.nix](programs/agents/hermes.nix), but is not currently imported by a host profile.

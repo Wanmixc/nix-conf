@@ -2,20 +2,18 @@
   imports = [
     ../programs/base.nix
     ../programs/env
-    ../programs/git.nix
-    ../programs/shell/fish.nix
+    ../programs/shell/fish
     ../programs/shell/starship
-    ../programs/devtools.nix
-    ../programs/vi-sql
-    ../programs/devtools/gitui
-    ../programs/nvim
+    ../programs/shell/tools.nix
+    ../programs/system
+    ../programs/documents
     ../programs/herdr
     ../programs/herdr/plus.nix
     ../programs/herdr/recent-navigator.nix
     ../programs/wm
     ../programs/agents/zennotes/activation.nix
     ../programs/agents/zennotes/zn.nix
-    ../programs/shell/yazi.nix
+    ../programs/shell/yazi
     ../programs/shell/fastfetch
   ];
 }

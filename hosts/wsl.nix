@@ -2,9 +2,8 @@
 {
   imports = [
     ../profiles/common.nix
-    ../programs/agents/codex
-    ../programs/agents/claude-code.nix
-    ../programs/agents/pi
+    ../profiles/development.nix
+    ../profiles/agents.nix
   ];
 
   home.packages = [ pkgs.noto-fonts-color-emoji ];

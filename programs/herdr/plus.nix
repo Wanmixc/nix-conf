@@ -260,7 +260,7 @@ PY
 
     [[tabs]]
     name = "cheatsheet nvim"
-    command = "bat ~/configuration/programs/nvim/CHEATSHEET.md"
+    command = "bat ~/.config/nvim/CHEATSHEET.md"
   '';
 
   xdg.configFile."herdr/plugins/config/${pluginId}/projects/IntegrationPKBAPI.toml".text = ''
