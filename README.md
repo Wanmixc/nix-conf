@@ -20,7 +20,7 @@ Available Home Manager flake targets:
 
 AI tool policy:
 
-- `cachyos-nix` -> `codex`, `claude-code`, `ollama`, `pi-coding-agent`
+- `cachyos-nix` -> `codex`, `claude-code`, `pi-coding-agent`
 - `wsl` -> `codex`, `claude-code`, `pi-coding-agent`
 - `vps` -> `pi-coding-agent`
 - Claude Code is split into `programs/agents/claude-code/default.nix` so it can be imported only on selected machines.
