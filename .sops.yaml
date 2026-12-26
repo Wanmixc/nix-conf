@@ -1,9 +1,9 @@
 creation_rules:
   - path_regex: ^secrets/shared\.enc\.json$
-    age: age1uxzg50zxkeua32j3kknkeh2cexs8fgka3xhrq8nnsr0mfdlpj90qacpqpa
+    age: age1vzmp7j8rcdsmkda8vpc2mxuvf9swm05jaadr2quhcdjphxqgjuas6fets7
   - path_regex: ^secrets/cachyos-nix\.enc\.json$
-    age: age1uxzg50zxkeua32j3kknkeh2cexs8fgka3xhrq8nnsr0mfdlpj90qacpqpa
+    age: age1vzmp7j8rcdsmkda8vpc2mxuvf9swm05jaadr2quhcdjphxqgjuas6fets7
   - path_regex: ^secrets/wsl\.enc\.json$
-    age: age1uxzg50zxkeua32j3kknkeh2cexs8fgka3xhrq8nnsr0mfdlpj90qacpqpa
+    age: age1vzmp7j8rcdsmkda8vpc2mxuvf9swm05jaadr2quhcdjphxqgjuas6fets7
   - path_regex: ^secrets/vps\.enc\.json$
     age: age1uxzg50zxkeua32j3kknkeh2cexs8fgka3xhrq8nnsr0mfdlpj90qacpqpa
