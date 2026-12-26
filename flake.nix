@@ -8,6 +8,9 @@
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+
     herdr.url = "github:herdrdev/herdr/v0.9.5";
     herdr.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
@@ -17,7 +20,6 @@
   outputs = { nixpkgs, home-manager, herdr, ... }@inputs:
     let
       system = "x86_64-linux";
-      secretsPath = "/home/wanmixc/configuration/secrets.json";
       pkgsUnstable = import inputs.nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
@@ -29,7 +31,7 @@
             config.allowUnfree = true;
           };
 
-          extraSpecialArgs = { inherit herdr inputs system secretsPath pkgsUnstable hostName; };
+          extraSpecialArgs = { inherit herdr inputs system pkgsUnstable hostName; };
 
           modules = [ module ];
         };

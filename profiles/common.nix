@@ -1,6 +1,7 @@
 {
   imports = [
     ../programs/base.nix
+    ../secrets
     ../programs/env
     ../programs/shell/fish
     ../programs/shell/starship

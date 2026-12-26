@@ -1,4 +1,7 @@
-{ pkgs, secretsPath, ... }:
+{ config, pkgs, ... }:
+let
+  secretsPath = config.sops.secrets."github.json".path;
+in
 {
   home.activation.githubRuntimeEnv = ''
     runtime_env_dir="$HOME/.config/runtime-env"

@@ -1,0 +1,9 @@
+creation_rules:
+  - path_regex: ^secrets/shared\.enc\.json$
+    age: age1uxzg50zxkeua32j3kknkeh2cexs8fgka3xhrq8nnsr0mfdlpj90qacpqpa
+  - path_regex: ^secrets/cachyos-nix\.enc\.json$
+    age: age1uxzg50zxkeua32j3kknkeh2cexs8fgka3xhrq8nnsr0mfdlpj90qacpqpa
+  - path_regex: ^secrets/wsl\.enc\.json$
+    age: age1uxzg50zxkeua32j3kknkeh2cexs8fgka3xhrq8nnsr0mfdlpj90qacpqpa
+  - path_regex: ^secrets/vps\.enc\.json$
+    age: age1uxzg50zxkeua32j3kknkeh2cexs8fgka3xhrq8nnsr0mfdlpj90qacpqpa

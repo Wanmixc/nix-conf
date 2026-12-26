@@ -30,7 +30,7 @@ let
     ];
   };
 
-  # Pi resolves these keys at request time from the gitignored secrets file.
+  # Pi resolves these keys at request time from the decrypted SOPS runtime file.
   # Environment variables only reach shells started after `home-manager switch`,
   # so long-lived parents such as the Herdr server kept providers added by a
   # later activation hidden from /model.

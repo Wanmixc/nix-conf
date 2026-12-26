@@ -113,7 +113,7 @@
   __wan_paste_require_url = {
     body = ''
       if not set -q WAN_PASTE_URL; or test -z "$WAN_PASTE_URL"
-        echo 'WAN_PASTE_URL is not configured. Add "paste_api_url" to secrets.json and run home-manager switch.' >&2
+        echo 'WAN_PASTE_URL is not configured. Add "paste_api_url" with sops edit secrets/shared.enc.json and run home-manager switch.' >&2
         return 1
       end
     '';

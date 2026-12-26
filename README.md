@@ -52,13 +52,83 @@ Neovim policy:
 
 ## Secrets
 
-`secrets.json` is optional, local-only, and ignored by git. The current runtime generator reads it from `/home/wanmixc/configuration/secrets.json`.
+All three hosts read common credentials from `secrets/shared.enc.json`.
+Keep `github_token` only in the corresponding host file:
 
-If present, it may contain:
+| Target | GitHub credentials |
+| --- | --- |
+| CachyOS | `secrets/cachyos-nix.enc.json` |
+| WSL | `secrets/wsl.enc.json` |
+| VPS | `secrets/vps.enc.json` |
+
+Edit the host file with `sops edit secrets/wsl.enc.json` (replace wsl as needed).
+Set `github_token` to a string and switch that host. An empty string disables
+the managed credential. There is no fallback to the shared file. Start a new
+shell to discard any old GH_TOKEN environment variable.
+
+Only the encrypted files and public recipients in `.sops.yaml` belong in Git.
+Keep a secure offline backup of your private age key outside the repository.
+Losing all authorized keys means losing the ability to decrypt the file.
+Each recipient can decrypt every value in the files it is authorized for.
+
+### Edit and apply
+
+From the repository root on an enrolled host, run:
+
+```sh
+sops edit secrets/shared.enc.json
+home-manager switch --impure --flake .#wanmixc-cachyos-nix
+```
+
+Use the corresponding target on WSL or VPS. Use an editor with swap and
+backups disabled for secrets. Sync the encrypted changes to each host and
+switch there too. Restart Fish and any clients that cached credentials.
+
+### Enroll WSL or VPS
+
+Each host needs its own age key and a running systemd user session.
+On the new host, check `systemctl --user status` and run:
+
+```sh
+mkdir -p ~/.config/sops/age
+chmod 700 ~/.config/sops/age
+nix shell nixpkgs#age -c age-keygen -o ~/.config/sops/age/keys.txt
+nix shell nixpkgs#age -c age-keygen -y ~/.config/sops/age/keys.txt
+```
+
+If a key exists, skip generation. Send only the public `age1...` value to
+the enrolled machine and verify it with the host owner. On that machine
+append the new public key to the `age:` values for shared and that host
+only in `.sops.yaml`, using a comma separator. Keep the original CachyOS
+admin recipient. Do not copy the admin private key. Example for WSL
+(substitute vps on the VPS):
+
+```sh
+sops updatekeys secrets/shared.enc.json
+sops updatekeys secrets/wsl.enc.json
+sops decrypt secrets/shared.enc.json >/dev/null
+```
+
+Sync the configuration including the updated recipient rules and encrypted files to the new host.
+Before switching, verify decryption there with
+`nix shell nixpkgs#sops -c sops decrypt secrets/shared.enc.json >/dev/null`.
+Repeat the decryption check for the host file.
+Use `home-manager switch --impure --flake .#wanmixc-wsl` on WSL or
+`home-manager switch --impure --flake .#wanmixc-vps` on the VPS.
+
+### Runtime
+
+The shared module installs the decrypted JSON before credential validators
+run. The sops-nix user service restores it at login. The path
+`~/.config/sops-nix/secrets/shared.json` points into the user runtime
+directory. Git and Fish use `~/.config/sops-nix/secrets/github.json`.
+Existing application-specific runtime files and credentials
+remain readable by the user. SOPS protects the repository copy.
+
+Example decrypted shared structure:
 
 ```json
 {
-  "github_token": "your github token",
   "notion_token": "your Notion integration token",
   "paste_api_url": "https://your paste api domain",
   "xkiro_api_key": "your xKiro API key",
@@ -87,13 +157,9 @@ If present, it may contain:
 
 `zennote_auth_token` is optional and connects the `zn` ZenNotes CLI and TUI to the server in `zennote_server`. It must match `ZENNOTES_AUTH_TOKEN` on that server, so it is a different secret from the MCP bearer token. Activation merges a `[[server]]` entry into `~/.config/zennotes/workspaces.toml` and the token into `~/.config/zennotes/credentials.toml` with mode `0600`, keeping vaults, servers, and tokens you added by hand. When the key is absent the switch skips the connection and you can run `zn connect` yourself. The token is not written to the Nix store.
 
-If the file is absent, the configuration still evaluates successfully. A Home Manager switch for a machine with Codex fails before the write boundary when `notion_token` is absent or empty.
-
-The current runtime generator reads this file from `/home/wanmixc/configuration/secrets.json`. If the repository is cloned elsewhere, update `secretsPath` in `flake.nix` before relying on runtime credentials.
-
 ## Pi Coding Agent
 
-`pi-coding-agent` is imported by all three host targets through `programs/agents/pi/default.nix`. Its provider keys are read at request time from `secrets.json` through the `secretsKey` helper in `config.nix`, so a provider appears in `/model` even in shells or long-lived parents such as the Herdr server that were started before the last activation. The Pi extensions are installed from `programs/agents/pi/packages/`; `package.json` and `package-lock.json` pin their versions, and `config.nix` points Pi to the Home Manager-installed packages so it does not run an online package update check at startup. Update the package manifest and lockfile together when upgrading them.
+`pi-coding-agent` is imported by all three host targets through `programs/agents/pi/default.nix`. Its provider keys are read at request time from the decrypted runtime JSON through the `secretsKey` helper in `config.nix`, so a provider appears in `/model` even in shells or long-lived parents such as the Herdr server that were started before the last activation. The Pi extensions are installed from `programs/agents/pi/packages/`; `package.json` and `package-lock.json` pin their versions, and `config.nix` points Pi to the Home Manager-installed packages so it does not run an online package update check at startup. Update the package manifest and lockfile together when upgrading them.
 
 ### Long-task ntfy notifications
 
@@ -101,7 +167,9 @@ Automatic chat naming makes one best-effort attempt after the first successful i
 
 The local Pi extension sends one notification when an interactive task finishes responding or ends with an agent/provider error **after more than 60 seconds**. Retries and queued follow-ups count as one busy period. Short tasks and manual cancellation stay silent; individual tool errors do not trigger alerts. Print, JSON, and RPC modes do not notify.
 
-Add `ntfy_url` (the full HTTPS topic URL) to your local `secrets.json`, preserving its other keys. No token is used. Restrict access with `chmod 600 secrets.json`. The extension reads this file at notification time, so URL changes need no rebuild. Neither the URL nor the file contents are evaluated by Nix or copied into the Nix store. An unauthenticated topic is not private from anyone who knows its URL; use an unguessable topic and do not share it.
+Set `ntfy_url` with `sops edit secrets/shared.enc.json` and switch.
+The extension reads the decrypted file at notification time. Use an
+unguessable topic URL and keep it private.
 
 Edit `autoChatName.enable` and `ntfyNotifications.enable` independently in `programs/agents/pi/extensions.nix`; the extension is installed when either feature is enabled. Change `thresholdSeconds` (non-negative integer seconds) or the runtime `secretsFile` path there as well. Apply with your usual Home Manager switch (VPS: `home-manager switch --flake .#wanmixc-vps`), then restart Pi or run `/reload`. Ensure the new extension files are Git-tracked before using a Git-backed flake; Git flakes exclude untracked files.
 
@@ -131,7 +199,7 @@ wan-del-paste aB3xZ
 
 File pastes preserve multiline content. Empty or whitespace-only files are rejected before upload, and API validation failures are printed with their HTTP status and response message.
 
-The commands read the API base URL from `paste_api_url` in `secrets.json`:
+The commands read the API base URL from `paste_api_url` in `secrets/shared.enc.json`:
 
 ```json
 {
@@ -139,7 +207,7 @@ The commands read the API base URL from `paste_api_url` in `secrets.json`:
 }
 ```
 
-After changing `secrets.json`, run `home-manager switch` for the target machine and open a new Fish shell. If `paste_api_url` is missing, both commands exit with a warning instead of using a fallback URL.
+After changing `secrets/shared.enc.json`, run `home-manager switch` for the target machine and open a new Fish shell. If `paste_api_url` is missing, both commands exit with a warning instead of using a fallback URL.
 
 ## Host Module Matrix
 

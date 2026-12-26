@@ -20,7 +20,7 @@ skills.
   `rsync -a --delete --chmod=u+w ~/.claude/plugins/cache/claude-plugins-official/superpowers/<version>/skills/ programs/agents/skills/superpowers/`.
   Currently 6.4.1.
 - `programs/agents/codex/skills/`: Codex-only skills.
-- `secrets.json`: local secrets, gitignored. Never commit it.
+- For credentials, commit only encrypted `secrets/*.enc.json` and public recipients in `.sops.yaml`. Never commit plaintext credentials or age private keys.
 
 ## Rules
 
