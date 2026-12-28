@@ -26,8 +26,10 @@ reload_config  = "prefix+r" # reload this file
 toggle_sidebar = "prefix+b" # show/hide sidebar
 
 # --- Tabs ---------------------------------------------------
-new_tab    = "prefix+c"     # new tab
-switch_tab = "prefix+1..9"  # jump to tab N
+new_tab      = "prefix+c"    # new tab
+switch_tab   = "prefix+1..9" # jump to tab N
+previous_tab = "prefix+comma"  # previous tab
+next_tab     = "prefix+period" # next tab
 
 # --- Panes: split & close -----------------------------------
 split_vertical   = "prefix+|"      # split side by side

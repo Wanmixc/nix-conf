@@ -34,6 +34,7 @@ Navigator are installed declaratively by
 | Keys | Action |
 |------|--------|
 | `⟨p⟩ c` | New tab |
+| `⟨p⟩ ,` / `⟨p⟩ .` | Previous / next tab (`prefix+comma` / `prefix+period`) |
 | `⟨p⟩ 1`…`9` | Switch to tab N |
 
 ## Panes — split & close
