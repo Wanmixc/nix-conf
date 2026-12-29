@@ -1,8 +1,6 @@
 {
   mgr = {
     cwd = { fg = "#a6e3f1"; bold = true; };
-    hovered = { fg = "#89cde1"; bg = "#263842"; bold = true; };
-    preview_hovered = { fg = "#89cde1"; bg = "#263842"; bold = true; };
     find_keyword = { fg = "#fcb38a"; italic = true; };
     find_position = { fg = "#89cde1"; bg = "reset"; italic = true; };
     symlink_target = { fg = "#a6e3f1"; };
@@ -17,11 +15,17 @@
     border_style = { fg = "#514254"; };
   };
 
+  # Hovered row style (selection box). Since Yazi 25.12.29 these live here
+  # instead of [mgr].hovered, and an explicit bg is required to get an opaque
+  # bar instead of a transparent highlight.
   indicator = {
-    parent = { fg = "#514254"; };
-    current = { fg = "#89cde1"; };
-    preview = { fg = "#a6e3f1"; };
-    padding = { open = ""; close = ""; };
+    parent = { fg = "#a6e3f1"; bg = "#263842"; bold = true; };
+    current = { fg = "#1b161d"; bg = "#89cde1"; bold = true; };
+    preview = { fg = "#1b161d"; bg = "#a6e3f1"; bold = true; };
+    # Painted on the hovered row instead of the usual padding space, so both
+    # sides need the same width (see init.lua) and this doubles as the inset of
+    # the selection box.
+    padding = { open = "  "; close = "  "; };
   };
 
   tabs = {

@@ -7,6 +7,8 @@
 
     theme = import ./theme.nix;
 
+    initLua = ./init.lua;
+
     keymap = import ./keymap.nix;
 
     settings = (import ./openers.nix { inherit pkgs; }) // {
