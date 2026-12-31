@@ -120,6 +120,7 @@ in
     extraPackages = with pkgs; [
       nixd
       vscode-langservers-extracted
+      yaml-language-server
       rust-analyzer
       typescript-language-server
       typescript
